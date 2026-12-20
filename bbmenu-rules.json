@@ -1,0 +1,24 @@
+{
+  "_comment": "Optional. Keys starting with _ are ignored. Place next to bbmenu.py or pass --rules FILE.",
+
+  "hide_recipes":  ["^linux-libc-headers$"],
+  "hide_packages": ["^kernel-module-"],
+
+  "protected": ["busybox", "base-files", "uci", "ubus"],
+
+  "conflicts": [["dropbear", "openssh-sshd"]],
+
+  "requires": {},
+
+  "notes": {
+    "base-files": "Holds /lib/preinit/84_set_password. Change defaults with a bbappend in your own layer."
+  },
+
+  "presets": {
+    "debug-tools": {
+      "description": "strace + tcpdump for bring-up",
+      "enable": ["strace", "tcpdump"],
+      "disable": []
+    }
+  }
+}
