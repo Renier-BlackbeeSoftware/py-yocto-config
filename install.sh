@@ -1,14 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SECRET_FILE="$(dirname "$(realpath "$0")")/secret.sh"
-
-if [[ -f "${SECRET_FILE}" ]]; then
-    source "${SECRET_FILE}"
-fi
-
-SSH_ADDR="${SSH_ADDR:-}"
-
 if [ -t 0 ]; then
     printf "Local install? [y/N]: " >&2
 fi
@@ -21,16 +13,16 @@ case "${local_inst}" in
         ;;
     *)
         if [ -t 0 ]; then
-            printf "Enter SSH address [%s]: " "${SSH_ADDR}" >&2
+            printf "Enter SSH address (e.g. blackbee@office-raid.local): " >&2
         fi
-        IFS= read -r ssh_input
-        ssh_addr="${ssh_input:-${SSH_ADDR}}"
+        IFS= read -r ssh_addr
 
-        if [[ -z "${ssh_addr}" ]]; then
-            echo "Error: No SSH address supplied and no default configured." >&2
-            exit 1
+        if [ -z "${ssh_addr}" ]; then
+            echo "Warning: SSH address empty! Defaulting to blackbee@office-raid.local" >&2
+            ssh_addr="blackbee@office-raid.local"
         fi
 
-        rsync -rlptDz --info=progress2 -e ssh bbmenu* "${ssh_addr}:~/.local/bin/"        ;;
+        rsync -rlptDz --info=progress2 -e ssh bbmenu* "${ssh_addr}:~/.local/bin/"
+        ;;
 esac
 
